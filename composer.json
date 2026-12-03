@@ -55,7 +55,7 @@
             "name": "Audit",
             "displayName": "Audit",
             "description": "Event-sourced audit trail for Glueful apps.",
-            "version": "1.4.1",
+            "version": "1.5.0",
             "categories": [
                 "security",
                 "operations"

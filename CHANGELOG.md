@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Added
 - **Route switch `audit.routes_enabled`** (env `AUDIT_ROUTES_ENABLED`, default on). Switching it
   off removes the extension's HTTP routes (`GET /audit-logs`, `GET /audit-logs/{uuid}`) while
