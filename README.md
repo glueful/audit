@@ -176,7 +176,7 @@ The extension declares one permission via the framework's permission catalog:
 | Key | Env | Default | Purpose |
 | --- | --- | --- | --- |
 | `enabled` | `AUDIT_ENABLED` | `true` | runtime kill-switch (recording) |
-| `routes_enabled` | `AUDIT_ROUTES_ENABLED` | `true` | mount the read API |
+| `routes_enabled` | `AUDIT_ROUTES_ENABLED` | `true` | route switch for the read API; `false` drops `GET /audit-logs*` while recording continues |
 | `capture.{entities,auth,security,rbac}` | — | `true` | per-source toggles |
 | `ignore_tables` | — | session/cache/log/token tables | tables the generic subscriber never records |
 | `rbac_pivot_tables` | — | the three RBAC pivots | suppressed only when RBAC is captured semantically |

@@ -8,7 +8,9 @@ return [
     // installed but inert.
     'enabled' => env('AUDIT_ENABLED', true),
 
-    // Toggle the read API routes (GET /audit-logs).
+    // Route switch (framework ^1.96) for the read API (GET /audit-logs). When false the HTTP
+    // routes do not register; recording, the services and the prune command stay active, for
+    // hosts that mount their own API. Part of the route cache's signature.
     'routes_enabled' => env('AUDIT_ROUTES_ENABLED', true),
 
     // Per-source capture toggles.

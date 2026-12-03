@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Glueful\Extensions\Audit\Tests\Services;
 
 use Glueful\Events\Database\EntityCreatedEvent;
+use Glueful\Events\Database\QueryExecutedEvent;
 use Glueful\Extensions\Audit\Services\AuditRecorder;
 use Glueful\Extensions\Audit\Support\AuditEntry;
 use Glueful\Extensions\Audit\Tests\Support\AuditTestCase;
@@ -106,9 +107,14 @@ final class AuditRecorderTest extends AuditTestCase
         ));
 
         // Recursion guard: a raw insert must dispatch NO entity event, and certainly
-        // no event targeting the audit_logs table.
+        // no event targeting the audit_logs table. The framework's query-observability
+        // QueryExecutedEvent (dispatched outside debug mode on
+        // current frameworks) is not an entity event and is ignored.
         self::assertSame([], $this->eventsOfType(EntityCreatedEvent::class));
-        self::assertSame([], $this->recordedEvents);
+        self::assertSame([], array_values(array_filter(
+            $this->recordedEvents,
+            static fn (object $event): bool => !$event instanceof QueryExecutedEvent,
+        )));
         self::assertCount(1, $this->auditRows());
     }
 
