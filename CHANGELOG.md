@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Route switch `audit.routes_enabled`** (env `AUDIT_ROUTES_ENABLED`, default on). Switching it
+  off removes the extension's HTTP routes (`GET /audit-logs`, `GET /audit-logs/{uuid}`) while
+  recording, the services and `audit:prune` keep working, for hosts that mount their own API. It
+  is a framework route switch declared by `AuditServiceProvider::register()`
+  (`AuditServiceProvider::ROUTE_SWITCHES`), so its value is part of the cached route table's
+  signature and flipping it rebuilds the table.
+
+### Fixed
+- **`AUDIT_ROUTES_ENABLED=false` now takes effect under the route cache.** The provider loaded
+  the routes behind a plain `config('audit.routes_enabled')` check, which the route cache's
+  signature does not cover, so turning the env var off left the read API live until the route
+  cache was cleared. The route switch above replaces that check.
+
+### Upgrade notes
+- Requires `glueful/framework` ^1.96.0 (route switches).
+- No behaviour change by default: the switch is on, so the routes register as before.
+- No configuration changes: the same `audit.routes_enabled` key and `AUDIT_ROUTES_ENABLED` env var.
+
 ## [1.4.1] - 2026-09-08
 
 ### Fixed

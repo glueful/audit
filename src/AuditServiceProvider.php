@@ -92,9 +92,25 @@ final class AuditServiceProvider extends ServiceProvider
         return 'Event-sourced audit trail for Glueful apps.';
     }
 
+    /**
+     * The route switches routes/routes.php registers behind: `config key => default`, matching
+     * config/audit.php. A switch (not an `if (config(...))` around loadRoutesFrom()) puts the
+     * value in the cached route table's signature, so flipping it rebuilds the table instead of
+     * serving stale routes.
+     *
+     * @var array<string, bool>
+     */
+    public const ROUTE_SWITCHES = [
+        'audit.routes_enabled' => true,
+    ];
+
     public function register(ApplicationContext $context): void
     {
         $this->mergeConfig('audit', require __DIR__ . '/../config/audit.php');
+
+        foreach (self::ROUTE_SWITCHES as $key => $default) {
+            $this->declareRouteSwitch($key, $default);
+        }
     }
 
     public function boot(ApplicationContext $context): void
@@ -118,9 +134,8 @@ final class AuditServiceProvider extends ServiceProvider
             }
         }
 
-        if ((bool) config($context, 'audit.routes_enabled', true)) {
-            $this->loadRoutesFrom(__DIR__ . '/../routes/routes.php');
-        }
+        // The routes file gates itself on the `audit.routes_enabled` route switch (ROUTE_SWITCHES).
+        $this->loadRoutesFrom(__DIR__ . '/../routes/routes.php');
 
         $this->discoverCommands('Glueful\\Extensions\\Audit\\Console', __DIR__ . '/Console');
     }
